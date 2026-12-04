@@ -9,80 +9,43 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
-    :root{color-scheme:dark;--bg:#090b10;--panel:#121722;--gold:#d8b56d;--muted:#9ba4b5;--line:#252d3b}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#20283a 0,transparent 48%),var(--bg);color:#f6f7fb;font-family:Cairo,Arial,sans-serif}
+    :root{color-scheme:dark;--bg:#090b10;--gold:#d8b56d;--muted:#9ba4b5;--line:#252d3b}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#20283a 0,transparent 48%),var(--bg);color:#f6f7fb;font-family:Cairo,Arial,sans-serif}
     .card{width:min(100%,470px);padding:38px 28px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(24,31,45,.96),rgba(14,18,27,.98));box-shadow:0 28px 90px #0009;text-align:center}
     .mark{width:62px;height:62px;margin:0 auto 20px;border-radius:20px;display:grid;place-items:center;background:#d8b56d18;border:1px solid #d8b56d66;color:var(--gold);font-size:28px;font-weight:800}
-    h1{font-size:clamp(25px,6vw,34px);margin:0 0 10px;font-weight:800;line-height:1.7}p{color:var(--muted);line-height:1.9;margin:0 0 25px}
-    .google-wrap{display:flex;justify-content:center;min-height:44px;margin:20px auto 12px}
+    h1{font-size:clamp(25px,6vw,34px);margin:0 0 10px;font-weight:800;line-height:1.7}
+    p{color:var(--muted);line-height:1.9;margin:0 0 25px}
+    .primary{display:block;width:100%;border:0;border-radius:14px;padding:14px 20px;background:var(--gold);color:#17130b;font:700 16px Cairo;text-decoration:none;cursor:pointer;transition:.2s}
+    .primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .primary:focus-visible{outline:3px solid white;outline-offset:3px}
     .hint{font-size:12px;color:#778194;margin-top:16px}
-    .primary{width:100%;border:0;border-radius:14px;padding:14px 20px;background:var(--gold);color:#17130b;font:700 16px Cairo;cursor:pointer;transition:.2s}
-    .primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.primary:focus-visible{outline:3px solid white;outline-offset:3px}
-    .step{display:none}.step.active{display:block}.welcome{font-size:15px;color:#dbe1eb;margin:0 0 22px}
-    .number{font-size:62px;font-weight:800;color:var(--gold);line-height:1.3;margin:5px 0 18px}
-    .error{display:none;color:#ff9b9b;font-size:13px;margin-top:12px}.error.show{display:block}
-    .user{font-size:13px;color:var(--muted);margin:0 0 18px;direction:ltr}
+    .error{display:none;color:#ff9b9b;font-size:13px;margin-top:14px}
+    .error.show{display:block}
     @media(max-width:420px){.card{padding:32px 20px}}
   </style>
 </head>
 <body>
   <main class="card">
     <div class="mark" aria-hidden="true">بِسْمِ</div>
-    <section id="loginStep" class="step active">
-      <h1>بسم الله الرحمن الرحيم</h1>
-      <p>أهلاً بيك. سجّل دخولك بحساب Google عشان تكمل.</p>
-      <div id="g_id_onload"
-        data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
-        data-callback="handleGoogleCredential"
-        data-auto_prompt="false"></div>
-      <div class="google-wrap">
-        <div class="g_id_signin" data-type="standard" data-shape="pill" data-theme="filled_black" data-text="signin_with" data-size="large" data-locale="ar" data-logo_alignment="right"></div>
-      </div>
-      <div id="loginError" class="error">لسه إعداد Google Login مش مكتمل. لازم نضيف Google Client ID ونسمح بعنوان الموقع في Google Cloud.</div>
-      <div class="hint">تسجيل الدخول الآمن عبر Google</div>
-    </section>
-    <section id="nextStep" class="step">
-      <h1>أهلاً بيك</h1>
-      <p class="welcome">تم تسجيل الدخول بحساب Google.</p>
-      <div id="userEmail" class="user"></div>
-      <div class="number">1</div>
-      <p>اضغط على الرقم عشان تكمل.</p>
-      <button class="primary" id="continueButton" type="button">دوس 1</button>
-    </section>
-    <section id="finalStep" class="step">
-      <h1>بسم الله الرحمن الرحيم</h1>
-      <p>وصلت للخطوة التالية.</p>
-      <button class="primary" id="backButton" type="button">رجوع</button>
-    </section>
+    <h1>بسم الله الرحمن الرحيم</h1>
+    <p>للمتابعة، سجّل الدخول من خلال الزر التالي.</p>
+
+    <!-- حط رابط صفحة تسجيل الدخول مكان YOUR_LOGIN_LINK_HERE داخل href -->
+    <a class="primary" id="loginLink" href="YOUR_LOGIN_LINK_HERE">تسجيل الدخول</a>
+
+    <div id="linkError" class="error" role="alert">لسه ما ضفتش رابط تسجيل الدخول. افتح index.html وحط الرابط مكان YOUR_LOGIN_LINK_HERE داخل href.</div>
+    <div class="hint">سيتم تحويلك إلى رابط تسجيل الدخول الذي تحدده.</div>
   </main>
   <script>
-    const CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
-    const loginStep = document.getElementById("loginStep");
-    const nextStep = document.getElementById("nextStep");
-    const finalStep = document.getElementById("finalStep");
-    function showStep(step){[loginStep,nextStep,finalStep].forEach(s=>s.classList.remove("active"));step.classList.add("active")}
-    function handleGoogleCredential(response){
-      if(!response || !response.credential) return;
-      if(CLIENT_ID.startsWith("YOUR_")){
-        document.getElementById("loginError").classList.add("show");
-        return;
+    const loginLink = document.getElementById("loginLink");
+    const linkError = document.getElementById("linkError");
+    loginLink.addEventListener("click", function(event) {
+      if (loginLink.getAttribute("href") === "YOUR_LOGIN_LINK_HERE") {
+        event.preventDefault();
+        linkError.classList.add("show");
       }
-      try{
-        const payload = JSON.parse(atob(response.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
-        document.getElementById("userEmail").textContent = payload.email || "";
-        showStep(nextStep);
-      }catch(error){
-        document.getElementById("loginError").textContent = "حصلت مشكلة في قراءة بيانات تسجيل الدخول.";
-        document.getElementById("loginError").classList.add("show");
-      }
-    }
-    document.getElementById("continueButton").addEventListener("click",()=>showStep(finalStep));
-    document.getElementById("backButton").addEventListener("click",()=>showStep(nextStep));
-    window.handleGoogleCredential = handleGoogleCredential;
-    window.addEventListener("load",()=>{
-      if(CLIENT_ID.startsWith("YOUR_")) document.getElementById("loginError").classList.add("show");
     });
   </script>
 </body>

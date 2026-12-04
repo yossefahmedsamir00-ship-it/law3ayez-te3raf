@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b0d12">
-  <title>لو عايز تعرف</title>
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="بسم الله الرحمن الرحيم">
+  <title>بسم الله الرحمن الرحيم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,7 +15,7 @@
     *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#20283a 0,transparent 48%),var(--bg);color:#f6f7fb;font-family:Cairo,Arial,sans-serif}
     .card{width:min(100%,470px);padding:38px 28px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(24,31,45,.96),rgba(14,18,27,.98));box-shadow:0 28px 90px #0009;text-align:center}
     .mark{width:62px;height:62px;margin:0 auto 20px;border-radius:20px;display:grid;place-items:center;background:#d8b56d18;border:1px solid #d8b56d66;color:var(--gold);font-size:28px;font-weight:800}
-    h1{font-size:clamp(27px,6vw,36px);margin:0 0 10px;font-weight:800}p{color:var(--muted);line-height:1.9;margin:0 0 25px}
+    h1{font-size:clamp(25px,6vw,34px);margin:0 0 10px;font-weight:800;line-height:1.7}p{color:var(--muted);line-height:1.9;margin:0 0 25px}
     .google-wrap{display:flex;justify-content:center;min-height:44px;margin:20px auto 12px}
     .hint{font-size:12px;color:#778194;margin-top:16px}
     .primary{width:100%;border:0;border-radius:14px;padding:14px 20px;background:var(--gold);color:#17130b;font:700 16px Cairo;cursor:pointer;transition:.2s}
@@ -28,10 +29,10 @@
 </head>
 <body>
   <main class="card">
-    <div class="mark" aria-hidden="true">؟</div>
+    <div class="mark" aria-hidden="true">بِسْمِ</div>
     <section id="loginStep" class="step active">
-      <h1>لو عايز تعرف</h1>
-      <p>سجّل دخولك الأول، وبعدها كمّل للخطوة اللي بعدها.</p>
+      <h1>بسم الله الرحمن الرحيم</h1>
+      <p>أهلاً بيك. سجّل دخولك بحساب Google عشان تكمل.</p>
       <div id="g_id_onload"
         data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
         data-callback="handleGoogleCredential"
@@ -39,20 +40,20 @@
       <div class="google-wrap">
         <div class="g_id_signin" data-type="standard" data-shape="pill" data-theme="filled_black" data-text="signin_with" data-size="large" data-locale="ar" data-logo_alignment="right"></div>
       </div>
-      <div id="loginError" class="error">تسجيل الدخول مش جاهز لسه. لازم نضيف Google Client ID الأول.</div>
-      <div class="hint">تسجيل الدخول باستخدام Google</div>
+      <div id="loginError" class="error">لسه إعداد Google Login مش مكتمل. لازم نضيف Google Client ID ونسمح بعنوان الموقع في Google Cloud.</div>
+      <div class="hint">تسجيل الدخول الآمن عبر Google</div>
     </section>
     <section id="nextStep" class="step">
       <h1>أهلاً بيك</h1>
-      <p class="welcome">تم تسجيل الدخول بنجاح.</p>
+      <p class="welcome">تم تسجيل الدخول بحساب Google.</p>
       <div id="userEmail" class="user"></div>
       <div class="number">1</div>
       <p>اضغط على الرقم عشان تكمل.</p>
       <button class="primary" id="continueButton" type="button">دوس 1</button>
     </section>
     <section id="finalStep" class="step">
-      <h1>وصلت للخطوة التالية</h1>
-      <p>دي صفحة البداية. نقدر نضيف المحتوى اللي هيظهر بعد الضغط على 1.</p>
+      <h1>بسم الله الرحمن الرحيم</h1>
+      <p>وصلت للخطوة التالية.</p>
       <button class="primary" id="backButton" type="button">رجوع</button>
     </section>
   </main>
